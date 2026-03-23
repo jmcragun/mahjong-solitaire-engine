@@ -1,0 +1,19 @@
+{
+  "name": "mahjong-solitaire",
+  "version": "1.0.0",
+  "description": "Mahjong Solitaire web game built with TypeScript",
+  "main": "dist/game.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "tsc --watch",
+    "serve": "npx http-server -p 8000",
+    "start": "npx http-server -p 8000"
+  },
+  "keywords": ["mahjong", "solitaire", "game", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

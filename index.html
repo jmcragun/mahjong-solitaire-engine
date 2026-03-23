@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahjong Solitaire</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside id="layout-menu" class="layout-menu">
+        <div class="layout-menu-header">
+            <h3>Layouts</h3>
+            <button id="create-layout-btn" class="create-layout-btn">+ Create New</button>
+        </div>
+        <ul id="layout-list" class="layout-list"></ul>
+        
+        <div class="stats-section">
+            <div class="stats-panel-header">
+                <h3>Generation Stats</h3>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="guarantee-solvable">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Guarantee Solvable</span>
+                </label>
+            </div>
+            <div class="stats-content">
+                <div class="stat-item">
+                    <span class="stat-label">Last Generation:</span>
+                    <span id="last-attempts" class="stat-value">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time Taken:</span>
+                    <span id="last-time" class="stat-value">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Attempts:</span>
+                    <span id="avg-attempts" class="stat-value">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Games:</span>
+                    <span id="total-games" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Status:</span>
+                    <span id="gen-status" class="stat-value">Ready</span>
+                </div>
+            </div>
+            <button id="reset-stats-btn" class="reset-stats-btn">Reset Stats</button>
+        </div>
+    </aside>
+    
+    <div id="layout-editor-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Create Layout</h2>
+            <div id="layout-grid" class="layout-grid"></div>
+            <div class="editor-controls">
+                <button id="save-layout-btn" class="btn-primary">Save</button>
+                <button id="cancel-layout-btn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Mahjong Solitaire</h1>
+            <div class="game-info">
+                <div class="stat">
+                    <span class="label">Tiles Remaining:</span>
+                    <span id="tiles-remaining">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Pairs Found:</span>
+                    <span id="pairs-found">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Available Matches:</span>
+                    <span id="available-matches">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Reshuffles Used:</span>
+                    <span id="reshuffles-used">0</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="new-game">New Game</button>
+                <button id="hint">Hint</button>
+                <button id="reshuffle" disabled>Reshuffle</button>
+            </div>
+        </header>
+        
+        <main>
+            <div id="game-board"></div>
+            <div id="message"></div>
+        </main>
+    </div>
+    
+    <script type="module" src="dist/game.js"></script>
+</body>
+</html>
